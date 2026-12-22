@@ -236,6 +236,20 @@
   <a class="btn btn-primary" href="https://form.naver.com/response/5waGIulhr3C" target="_blank" rel="noopener" data-reg>관람예약</a>
 </div>
 
+<!-- 이미지 크게 보기 -->
+<div class="lb" id="lb" hidden>
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">1 / 8</span>
+    <button type="button" class="lb-x" data-lb-close aria-label="닫기">✕</button>
+  </div>
+  <button type="button" class="lb-nav lb-prev" data-lb="-1" aria-label="이전 이미지">‹</button>
+  <figure class="lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" data-lb="1" aria-label="다음 이미지">›</button>
+</div>
+
 <!-- 아파트 타입 팝업 (기존 사이트 타입 페이지를 띄움) -->
 <div class="plan-pop" id="planPop" hidden>
   <div class="plan-box" role="dialog" aria-modal="true" aria-labelledby="planTitle">

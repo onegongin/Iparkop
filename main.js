@@ -63,3 +63,64 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     if (hit) hit.click();
   }
 })();
+
+// 이미지 크게 보기 (단지 갤러리 · 입지도). 좌우 버튼 · 방향키 · 모바일 밀기로 넘김
+(function () {
+  var lb = document.getElementById('lb');
+  var img = document.getElementById('lbImg');
+  var cap = document.getElementById('lbCap');
+  var count = document.getElementById('lbCount');
+  var list = [], idx = 0;
+
+  function itemsOf(el) {
+    var fig = el.closest('figure');
+    var b = fig && fig.querySelector('figcaption b');
+    var sp = fig && fig.querySelector('figcaption span');
+    return { src: el.currentSrc || el.src, alt: el.alt, title: b ? b.textContent : el.alt, sub: sp ? sp.textContent : '' };
+  }
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var it = list[idx];
+    img.src = it.src; img.alt = it.alt;
+    cap.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = it.title; cap.appendChild(b);
+    if (it.sub) { var s = document.createElement('span'); s.textContent = it.sub; cap.appendChild(s); }
+    count.textContent = (idx + 1) + ' / ' + list.length;
+  }
+  function open(group, i) {
+    list = group.map(itemsOf);
+    lb.classList.toggle('single', list.length < 2);
+    show(i);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function close() { lb.hidden = true; img.src = ''; document.body.style.overflow = ''; }
+
+  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img')].forEach(function (nl) {
+    var group = [].slice.call(nl);
+    group.forEach(function (el, i) { el.addEventListener('click', function () { open(group, i); }); });
+  });
+
+  lb.addEventListener('click', function (e) {
+    var nav = e.target.closest('[data-lb]');
+    if (nav) { show(idx + +nav.dataset.lb); return; }
+    if (e.target === lb || e.target.closest('[data-lb-close]') || e.target.classList.contains('lb-fig')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft' && list.length > 1) show(idx - 1);
+    if (e.key === 'ArrowRight' && list.length > 1) show(idx + 1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (x0 === null || list.length < 2) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  });
+
+  // 확인용: 주소 끝에 ?zoom=2 → 갤러리 2번째 이미지 크게 보기
+  var m = location.search.match(/[?&]zoom=(\d+)/);
+  if (m) { var g = document.querySelectorAll('.g-card img'); if (g[m[1] - 1]) g[m[1] - 1].click(); }
+})();
