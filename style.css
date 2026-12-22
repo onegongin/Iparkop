@@ -480,13 +480,13 @@ a{color:inherit;text-decoration:none}
 @media (max-width:1024px){ .loc-img .ai-badge .ai-more{display:none} }
 @media (max-width:480px){ .ai-badge .ai-more{display:none} }
 
-/* 상단 로고 */
-.brand{gap:12px}
-.brand-logo{height:22px;width:auto}
-.brand-txt{padding-left:12px;border-left:1px solid var(--hair)}
+/* 상단 로고 (IPARK + 광주 센테니얼 아이파크) */
+.brand{gap:8px;align-items:center}
+.brand-logo{height:20px;width:auto;margin-top:-1px}
+.brand-txt{font-size:17px;font-weight:800;letter-spacing:-.04em;color:#1d1d1f}
 @media (max-width:760px){
-  .brand{gap:9px}
-  .brand-logo{height:17px}
-  .brand-txt{padding-left:9px;font-size:14px}
+  .brand{gap:6px}
+  .brand-logo{height:16px}
+  .brand-txt{font-size:14.5px}
 }
-@media (max-width:380px){ .brand-txt{font-size:13px} }
+@media (max-width:380px){ .brand-logo{height:15px} .brand-txt{font-size:13.5px} }
