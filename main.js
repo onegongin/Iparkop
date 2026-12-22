@@ -73,9 +73,9 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   var list = [], idx = 0;
 
   function itemsOf(el) {
-    var fig = el.closest('figure');
-    var b = fig && fig.querySelector('figcaption b');
-    var sp = fig && fig.querySelector('figcaption span');
+    var fig = el.closest('figure, li');
+    var b = fig && fig.querySelector('figcaption b, li > div > b');
+    var sp = fig && fig.querySelector('figcaption span, li > div > span');
     return { src: el.currentSrc || el.src, alt: el.alt, title: b ? b.textContent : el.alt, sub: sp ? sp.textContent : '' };
   }
   function show(i) {
@@ -96,7 +96,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   }
   function close() { lb.hidden = true; img.src = ''; document.body.style.overflow = ''; }
 
-  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img'), document.querySelectorAll('.sp-garden img')].forEach(function (nl) {
+  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img, .loc-list img'), document.querySelectorAll('.sp-garden img')].forEach(function (nl) {
     var group = [].slice.call(nl);
     group.forEach(function (el, i) { el.addEventListener('click', function () { open(group, i); }); });
   });
@@ -121,6 +121,8 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   });
 
   // 확인용: 주소 끝에 ?zoom=2 → 갤러리 2번째 이미지 크게 보기
+  var mz = location.search.match(/[?&]lzoom=(\d+)/);
+  if (mz) { var lz = document.querySelectorAll('.loc-map img, .loc-list img'); if (lz[mz[1] - 1]) lz[mz[1] - 1].click(); }
   var m = location.search.match(/[?&]zoom=(\d+)/);
   if (m) { var g = document.querySelectorAll('.g-card img'); if (g[m[1] - 1]) g[m[1] - 1].click(); }
 })();

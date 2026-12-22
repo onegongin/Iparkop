@@ -272,13 +272,17 @@ a{color:inherit;text-decoration:none}
 .dong-foot .btn{flex:1}
 
 /* 입지 */
-.loc{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:32px;align-items:start}
-.loc-map img{border-radius:var(--r-md);width:100%}
+.loc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.loc-map{position:relative}
+.loc-map img{border-radius:var(--r-md);width:100%;box-shadow:var(--shadow-soft)}
 .loc-list{list-style:none;display:flex;flex-direction:column;gap:16px}
-.loc-list li{display:flex;gap:16px;align-items:center;border:1px solid var(--hair);border-radius:var(--r-md);padding:12px}
-.loc-list img{width:150px;height:110px;object-fit:cover;border-radius:var(--r-sm);flex-shrink:0}
-.loc-list b{display:block;font-size:17px;font-weight:700;margin-bottom:4px}
-.loc-list span{color:var(--muted);font-size:14px}
+.loc-list li{flex:1;min-height:0;display:flex;gap:20px;align-items:center;border:1px solid var(--hair);border-radius:var(--r-md);padding:12px;background:#fff}
+.loc-list .loc-img{height:100%;flex:0 0 60%;border-radius:var(--r-sm);overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.loc-list img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;transition:transform .2s}
+.loc-list .loc-img:hover img{transform:scale(1.03)}
+.loc-list b{display:block;font-size:19px;font-weight:700;letter-spacing:-.3px;margin-bottom:6px}
+.loc-list span{color:var(--muted);font-size:14px;line-height:1.5}
+.zoom-hint{position:absolute;right:10px;bottom:10px;background:rgba(29,29,31,.8);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:9999px;pointer-events:none}
 
 /* FAQ */
 .faq details{border-bottom:1px solid var(--hair)}
@@ -387,7 +391,10 @@ a{color:inherit;text-decoration:none}
   .type-img{height:220px}
   .scroller{grid-auto-columns:82%;gap:14px}
   .scroller-btns{display:none}
-  .loc-list img{width:110px;height:84px}
+  .loc-list li{gap:12px;padding:10px}
+  .loc-list .loc-img{flex-basis:48%;height:auto;aspect-ratio:532/402}
+  .loc-list b{font-size:16px}
+  .loc-list span{font-size:13px}
   .final{padding-top:72px;padding-bottom:72px}
   .final-title{font-size:24px}
   .footer{padding-bottom:110px}
