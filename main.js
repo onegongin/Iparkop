@@ -322,14 +322,14 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   if (!pop) return;
   var DATA = {
     mall: {
-      img: 'images/loc_mall.jpg', cap: '2030 오픈 예정 신세계몰 조감도', ic: '🛒',
+      img: 'images/loc_mall_big.jpg', cap: '2030 오픈 예정 신세계몰 조감도', ic: '🛒',
       h: '한걸음에 누리는 <i>풍부한 중심생활</i>',
       li: ['집 앞에서 바로 만나는 이마트, 신세계백화점의 풍성한 쇼핑문화',
            '<b>신세계몰(2030년 오픈 예정)</b>, CGV를 걸어서 누리는 가깝고 편리한 컬처 라이프',
            '광주시청, 서구청, 화정1동 주민센터 등 행정인프라 이용 가능']
     },
     traffic: {
-      img: 'images/loc_traffic.jpg', cap: '광천권역 교통대책', sub: '도시철도 상무광천선 · BRT 개통 예정', ic: '🚇',
+      img: 'images/loc_traffic_big.jpg', cap: '광천권역 교통대책', sub: '도시철도 상무광천선 · BRT 개통 예정', ic: '🚇',
       h: '광주 어디로든 <i>막힘없는 쾌속교통망</i>',
       li: ['<b>도시철도 상무광천선, BRT 개통 예정</b>',
            '도보 2분 거리에 위치한 광주유스퀘어의 편리한 교통망 이용',
