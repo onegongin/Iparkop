@@ -22,8 +22,9 @@
 - 2026-12-22 시안11: 입지 — 입지도 크게(1.05:1), 오른쪽 3개 카드를 입지도 높이에 맞추고 이미지 60% 폭으로 크게, 입지도 + 3개 이미지 누르면 크게 보기(4장 넘김). 확인용 `?lzoom=3`.
 - 2026-12-22 시안13: (시안12 sunset 교체는 되돌림) 입지 카드 클릭 — 유스퀘어 · 신세계 · 이마트 → `images/hero_nightair_new.jpg`(사용자 제공) 크게 보기, 2030 신세계몰 · 교통 → 기존 사이트 입지환경 구성 팝업(큰 이미지 + 아이콘 카드 설명 · 전화 · 관람예약). 확인용 `?loc=mall`, `?loc=traffic`, `?lzoom=2`.
 - 2026-12-22 시안14: 입지 팝업 이미지 교체(신세계몰 → `loc_mall_big.jpg`, 교통 → `loc_traffic_big.jpg`, 사용자 제공), 세 번째 카드 이름 "광천권역 교통대책 / 도시철도 상무광천선 · BRT 개통 예정".
-- 2026-12-22 올리기 전 점검: AI 생성 이미지 표시(입지 유스퀘어 썸네일 · 야경 크게보기 · 갤러리 해질녘), 안 쓰는 이미지 5개 삭제, 모바일(360 · 412px) 점검 · 수정(배치도 100%에선 손가락 스크롤 통과, 아이폰은 전체화면 버튼 숨김, dvh 높이), 공유 미리보기 · 파비콘 · canonical(주소 https://onegongin.github.io/site_Ipark_B/).
-- 2026-12-22 공개 완료: 저장소 https://github.com/onegongin/site_Ipark_B (공개) · 사이트 https://onegongin.github.io/site_Ipark_B/ (GitHub Pages, main 브랜치 루트).
+- 2026-12-22 올리기 전 점검: AI 생성 이미지 표시(입지 유스퀘어 썸네일 · 야경 크게보기 · 갤러리 해질녘), 안 쓰는 이미지 5개 삭제, 모바일(360 · 412px) 점검 · 수정(배치도 100%에선 손가락 스크롤 통과, 아이폰은 전체화면 버튼 숨김, dvh 높이), 공유 미리보기 · 파비콘 · canonical(주소 https://onegongin.github.io/Iparkop/).
+- 2026-12-22 공개 완료: 저장소 https://github.com/onegongin/Iparkop (공개) · 사이트 https://onegongin.github.io/Iparkop/ (GitHub Pages, main 브랜치 루트).
+- 2026-12-22 주소 변경: 저장소 이름 site_Ipark_B → Iparkop. 사이트 https://onegongin.github.io/Iparkop/ (예전 주소는 안 열림). 이 PC 폴더 이름은 site_Ipark_B 그대로.
 - 다음 할 일: 휴대폰 실기기 확인(전화 · 네이버폼 2개 · 팝업 · 배치도 손가락 확대) → 네이버 서치어드바이저 · 구글 서치콘솔 등록 → 도메인 연결 · 광고 전환 측정(선택).
 - 사용자 답을 기다리는 것: GitHub 계정 · 저장소 이름, 광고 주체 표기(지금 푸터에 제니스원부동산 정보), 혜택 문구("8년 전 분양가 그대로", "30세대 한정 동호지정")를 써도 되는지.
 
@@ -40,9 +41,9 @@
 - `소스/` 는 `.gitignore` 로 GitHub 에 올리지 않는다(공개 저장소라 원본 카톡 이미지 노출 방지).
 
 ## 올리기 (GitHub Pages)
-- 사이트: https://onegongin.github.io/site_Ipark_B/ · 저장소: https://github.com/onegongin/site_Ipark_B (공개)
+- 사이트: https://onegongin.github.io/Iparkop/ · 저장소: https://github.com/onegongin/Iparkop (공개)
 - 고친 뒤 올리기: 이 폴더에서 `git add -A` → `git commit -m "내용"` → `git push`. 1~2분 뒤 사이트에 반영.
 - 이 PC는 git 자격증명(onegongin)이 저장돼 있어 바로 push 됨. 다른 PC는 GitHub Desktop 로그인 또는 처음 push 때 브라우저 로그인.
-- 다른 PC에서 SSD 없이 시작: `git clone https://github.com/onegongin/site_Ipark_B.git`
+- 다른 PC에서 SSD 없이 시작: `git clone https://github.com/onegongin/Iparkop.git`
 - SSD 폴더는 소유자 기록이 없어 git 이 막으면: `git config --global --add safe.directory "<이 폴더 경로>"`
 - `소스/` · `시안/` 은 .gitignore 로 올라가지 않음(공개 저장소). 이 CLAUDE.md 는 올라가므로 비밀 정보는 적지 않는다.
