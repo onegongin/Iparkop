@@ -76,7 +76,9 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     var fig = el.closest('figure, li');
     var b = fig && fig.querySelector('figcaption b, li > div > b');
     var sp = fig && fig.querySelector('figcaption span, li > div > span');
-    return { src: el.currentSrc || el.src, alt: el.alt, title: b ? b.textContent : el.alt, sub: sp ? sp.textContent : '' };
+    var sub = sp ? sp.textContent : '';
+    if (el.hasAttribute('data-ai')) sub += (sub ? ' · ' : '') + 'AI 생성 이미지 · 실제와 다를 수 있음';
+    return { src: el.currentSrc || el.src, alt: el.alt, title: b ? b.textContent : el.alt, sub: sub };
   }
   function show(i) {
     idx = (i + list.length) % list.length;
@@ -166,6 +168,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   function apply() {
     clamp();
     stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+    view.classList.toggle('free', z <= MIN + 0.001);
     pct.textContent = Math.round(z * 100) + '%';
   }
   function zoomAt(nz, cx, cy) {
@@ -180,6 +183,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     });
   });
   viewer.querySelector('[data-fit]').addEventListener('click', fit);
+  if (!viewer.requestFullscreen && !viewer.webkitRequestFullscreen) viewer.querySelector('[data-full]').hidden = true;
   viewer.querySelector('[data-full]').addEventListener('click', function () {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (viewer.requestFullscreen) viewer.requestFullscreen();
@@ -221,6 +225,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
       pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), z: z };
       drag = null; return;
     }
+    if (e.pointerType === 'touch' && z <= MIN + 0.001) { drag = null; moved = false; return; }
     drag = { sx: e.clientX, sy: e.clientY, x: x, y: y }; moved = false;
   });
   view.addEventListener('pointermove', function (e) {
@@ -356,7 +361,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     el.style.cursor = 'pointer';
     el.addEventListener('click', function () {
       if (el.dataset.full) {
-        window.openLightbox([{ src: el.dataset.full, alt: '유스퀘어 · 신세계 · 이마트 야경 항공뷰', title: '유스퀘어 · 신세계 · 이마트', sub: '단지 바로 앞 쇼핑 · 문화 · 교통 거점' }], 0);
+        window.openLightbox([{ src: el.dataset.full, alt: '유스퀘어 · 신세계 · 이마트 야경 항공뷰', title: '유스퀘어 · 신세계 · 이마트', sub: '단지 바로 앞 쇼핑 · 문화 · 교통 거점 · AI 생성 이미지 · 실제와 다를 수 있음' }], 0);
       } else openLoc(el.dataset.loc);
     });
   });

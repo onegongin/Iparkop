@@ -416,7 +416,7 @@ a{color:inherit;text-decoration:none}
 /* 입지환경 팝업 */
 .loc-list li[data-loc],.loc-list li[data-full]{transition:box-shadow .15s,border-color .15s}
 .loc-list li[data-loc]:hover,.loc-list li[data-full]:hover{border-color:var(--ink);box-shadow:var(--shadow)}
-.loc-list li[data-loc] b::after,.loc-list li[data-full] b::after{content:" ›";color:var(--muted-soft);font-weight:400}
+.loc-list li[data-loc] b::after,.loc-list li[data-full] b::after{content:"\00a0›";color:var(--muted-soft);font-weight:400}
 .loc-pop{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px}
 .loc-pop[hidden]{display:none}
 .loc-box{background:#fff;border-radius:var(--r-lg);overflow:hidden;width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
@@ -440,3 +440,42 @@ a{color:inherit;text-decoration:none}
   .loc-pop-body{padding:14px}
   .loc-pop-lead{text-align:left}
 }
+
+/* AI 생성 이미지 표시 */
+.g-card,.loc-img{position:relative}
+.ai-badge{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#f2f2f2;font-size:10.5px;font-weight:500;padding:3px 8px;border-radius:9999px;pointer-events:none;line-height:1.3}
+.g-card .ai-badge{bottom:auto;top:8px}
+
+/* 모바일 최적화 */
+.sp-view.free{touch-action:pan-y}
+.sp-tool[data-full][hidden]{display:none}
+@supports (height:100dvh){
+  .plan-box{height:min(88dvh,900px)}
+  .dong-box,.loc-box{max-height:92dvh}
+  .lb-fig img{max-height:80dvh}
+  @media (max-width:760px){
+    .plan-box{height:92dvh}
+    .dong-box,.loc-box{max-height:94dvh}
+    .lb-fig img{max-height:72dvh}
+  }
+}
+@media (max-width:760px){
+  .ai-badge{font-size:9.5px;padding:2px 6px;right:6px;bottom:6px}
+  .sp-zoom button{width:38px;height:38px}
+  .sp-tool{height:38px}
+  .faq summary{padding:18px 0;font-size:16px}
+  .lb-x{width:48px;height:48px}
+}
+@media (max-width:400px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .hb-stats b{font-size:17px}
+  .hb-stats small{font-size:11px}
+  .apt-chips a{padding:6px 11px;font-size:13px}
+  .sp-apt .sp-dong span{font-size:10px}
+  .sp-ot-dong b{font-size:18px}
+  .loc-list .loc-img{flex-basis:44%}
+}
+.sp-card-head .ot-tag{color:#fff}
+.ai-badge{white-space:nowrap}
+@media (max-width:1024px){ .loc-img .ai-badge .ai-more{display:none} }
+@media (max-width:480px){ .ai-badge .ai-more{display:none} }
