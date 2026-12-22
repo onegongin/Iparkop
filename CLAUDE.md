@@ -25,6 +25,7 @@
 - 2026-12-22 올리기 전 점검: AI 생성 이미지 표시(입지 유스퀘어 썸네일 · 야경 크게보기 · 갤러리 해질녘), 안 쓰는 이미지 5개 삭제, 모바일(360 · 412px) 점검 · 수정(배치도 100%에선 손가락 스크롤 통과, 아이폰은 전체화면 버튼 숨김, dvh 높이), 공유 미리보기 · 파비콘 · canonical(주소 https://onegongin.github.io/Iparkop/).
 - 2026-12-22 공개 완료: 저장소 https://github.com/onegongin/Iparkop (공개) · 사이트 https://onegongin.github.io/Iparkop/ (GitHub Pages, main 브랜치 루트).
 - 2026-12-22 주소 변경: 저장소 이름 site_Ipark_B → Iparkop. 사이트 https://onegongin.github.io/Iparkop/ (예전 주소는 안 열림). 이 PC 폴더 이름은 site_Ipark_B 그대로.
+- 2026-12-22 상단 바 왼쪽에 IPARK 로고(`images/logo.png` 사용자 제공 → 여백 자른 `logo_nav.png`) + 구분선 + 단지명.
 - 다음 할 일: 휴대폰 실기기 확인(전화 · 네이버폼 2개 · 팝업 · 배치도 손가락 확대) → 네이버 서치어드바이저 · 구글 서치콘솔 등록 → 도메인 연결 · 광고 전환 측정(선택).
 - 사용자 답을 기다리는 것: GitHub 계정 · 저장소 이름, 광고 주체 표기(지금 푸터에 제니스원부동산 정보), 혜택 문구("8년 전 분양가 그대로", "30세대 한정 동호지정")를 써도 되는지.
 
