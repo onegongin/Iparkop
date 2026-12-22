@@ -96,7 +96,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   }
   function close() { lb.hidden = true; img.src = ''; document.body.style.overflow = ''; }
 
-  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img')].forEach(function (nl) {
+  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img'), document.querySelectorAll('.sp-garden img')].forEach(function (nl) {
     var group = [].slice.call(nl);
     group.forEach(function (el, i) { el.addEventListener('click', function () { open(group, i); }); });
   });
@@ -123,4 +123,173 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   // 확인용: 주소 끝에 ?zoom=2 → 갤러리 2번째 이미지 크게 보기
   var m = location.search.match(/[?&]zoom=(\d+)/);
   if (m) { var g = document.querySelectorAll('.g-card img'); if (g[m[1] - 1]) g[m[1] - 1].click(); }
+})();
+
+// ───────── 단지배치: 확대 · 축소 · 끌어서 이동 · 전체화면 · 동 누르면 유니트 배치 ─────────
+(function () {
+  var D = window.SP_DONGS || {};
+  var view = document.getElementById('spView');
+  if (!view) return;
+  var stage = document.getElementById('spStage');
+  var pct = document.getElementById('spPct');
+  var viewer = document.getElementById('spViewer');
+  var z = 1, x = 0, y = 0, MIN = 1, MAX = 4;
+
+  // 동 누르는 영역
+  Object.keys(D).forEach(function (k) {
+    var d = D[k], b = document.createElement('button');
+    b.type = 'button'; b.className = 'sp-hot b' + d.blk; b.dataset.dong = k;
+    b.setAttribute('aria-label', k + '동 유니트 배치 보기');
+    b.style.cssText = 'left:' + d.box[0] + '%;top:' + d.box[1] + '%;width:' + d.box[2] + '%;height:' + d.box[3] + '%';
+    b.innerHTML = '<em>' + k + '동 · ' + d.hh + '세대</em>';
+    stage.appendChild(b);
+  });
+
+  function clamp() {
+    var W = view.clientWidth, H = view.clientHeight;
+    x = Math.min(0, Math.max(W - W * z, x));
+    y = Math.min(0, Math.max(H - H * z, y));
+  }
+  function apply() {
+    clamp();
+    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+    pct.textContent = Math.round(z * 100) + '%';
+  }
+  function zoomAt(nz, cx, cy) {
+    nz = Math.min(MAX, Math.max(MIN, nz));
+    x = cx - (cx - x) * nz / z; y = cy - (cy - y) * nz / z; z = nz; apply();
+  }
+  function fit() { z = 1; x = 0; y = 0; apply(); setBlk(null); }
+
+  viewer.querySelectorAll('[data-zoom]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      zoomAt(z + 0.5 * +b.dataset.zoom, view.clientWidth / 2, view.clientHeight / 2);
+    });
+  });
+  viewer.querySelector('[data-fit]').addEventListener('click', fit);
+  viewer.querySelector('[data-full]').addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (viewer.requestFullscreen) viewer.requestFullscreen();
+    else if (viewer.webkitRequestFullscreen) viewer.webkitRequestFullscreen();
+  });
+  document.addEventListener('fullscreenchange', function () { setTimeout(apply, 50); });
+  window.addEventListener('resize', apply);
+
+  // 1단지 · 2단지 버튼: 그 단지로 확대
+  var blkBtns = document.querySelectorAll('[data-blk]');
+  function setBlk(n) {
+    blkBtns.forEach(function (b) { b.classList.toggle('on', +b.dataset.blk === n); });
+    stage.querySelectorAll('.sp-hot').forEach(function (h) { h.classList.toggle('dim', n !== null && !h.classList.contains('b' + n)); });
+  }
+  blkBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = +b.dataset.blk;
+      if (b.classList.contains('on')) { fit(); return; }
+      var l = 100, t = 100, r = 0, btm = 0;
+      Object.keys(D).forEach(function (k) {
+        var d = D[k]; if (d.blk !== n) return;
+        l = Math.min(l, d.box[0]); t = Math.min(t, d.box[1]);
+        r = Math.max(r, d.box[0] + d.box[2]); btm = Math.max(btm, d.box[1] + d.box[3]);
+      });
+      var W = view.clientWidth, H = view.clientHeight;
+      var nz = Math.min(MAX, 0.85 / Math.max((r - l) / 100, (btm - t) / 100));
+      z = nz; x = W / 2 - ((l + r) / 200) * W * z; y = H / 2 - ((t + btm) / 200) * H * z;
+      apply(); setBlk(n);
+    });
+  });
+
+  // 끌어서 이동 (확대했을 때) · 두 손가락 확대
+  var drag = null, moved = false, pts = {}, pinch = null;
+  view.addEventListener('pointerdown', function (e) {
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pts);
+    if (ids.length === 2) {
+      var a = pts[ids[0]], c = pts[ids[1]];
+      pinch = { d: Math.hypot(a.x - c.x, a.y - c.y), z: z };
+      drag = null; return;
+    }
+    drag = { sx: e.clientX, sy: e.clientY, x: x, y: y }; moved = false;
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(pts);
+    if (pinch && ids.length === 2) {
+      var a = pts[ids[0]], c = pts[ids[1]], r = view.getBoundingClientRect();
+      zoomAt(pinch.z * Math.hypot(a.x - c.x, a.y - c.y) / pinch.d, (a.x + c.x) / 2 - r.left, (a.y + c.y) / 2 - r.top);
+      moved = true; return;
+    }
+    if (!drag) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    if (!moved) { moved = true; view.classList.add('dragging'); try { view.setPointerCapture(e.pointerId); } catch (er) {} }
+    x = drag.x + dx; y = drag.y + dy; apply();
+  });
+  function up(e) {
+    delete pts[e.pointerId];
+    if (Object.keys(pts).length < 2) pinch = null;
+    drag = null; view.classList.remove('dragging');
+  }
+  view.addEventListener('pointerup', up);
+  view.addEventListener('pointercancel', up);
+  view.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+    var h = e.target.closest('.sp-hot'); if (h) openDong(h.dataset.dong);
+  }, true);
+  apply();
+
+  // 동 팝업
+  var pop = document.getElementById('dongPop');
+  var title = document.getElementById('dongTitle');
+  var units = document.getElementById('dongUnits');
+  var uimg = document.getElementById('dongImg');
+  var lines = document.getElementById('dongLines');
+  var plan = document.getElementById('dongPlan');
+  var planLabel = document.getElementById('dongPlanLabel');
+  var ho = document.getElementById('dongHo');
+  var cur = null;
+
+  function pick(i) {
+    var sp = cur.spots[i];
+    plan.src = sp.plan; plan.alt = cur.k + '동 ' + sp.line + '호 라인 ' + sp.type + ' 타입 평면';
+    planLabel.textContent = sp.line + '호 라인 · ' + sp.type + ' 타입 평면';
+    units.querySelectorAll('.dong-spot').forEach(function (s, j) { s.classList.toggle('on', j === i); });
+    lines.querySelectorAll('button').forEach(function (s, j) { s.classList.toggle('on', j === i); });
+  }
+  function openDong(k) {
+    var d = D[k]; if (!d) return;
+    cur = d; cur.k = k;
+    title.textContent = k + '동 · ' + d.hh + '세대 · ' + d.fl;
+    uimg.src = 'images/sp/units/' + k + '.jpg'; uimg.alt = k + '동 기준층 유니트 배치';
+    ho.src = 'images/sp/dongho/' + k + '.jpg'; ho.alt = k + '동 동 · 호 배치표';
+    units.querySelectorAll('.dong-spot').forEach(function (s) { s.remove(); });
+    lines.innerHTML = '';
+    d.spots.forEach(function (sp, i) {
+      var s = document.createElement('button');
+      s.type = 'button'; s.className = 'dong-spot';
+      s.style.cssText = 'left:' + sp.box[0] + '%;top:' + sp.box[1] + '%;width:' + sp.box[2] + '%;height:' + sp.box[3] + '%';
+      s.setAttribute('aria-label', sp.line + '호 라인 ' + sp.type);
+      s.addEventListener('click', function () { pick(i); });
+      units.appendChild(s);
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = sp.line + '호 · ' + sp.type;
+      b.addEventListener('click', function () { pick(i); });
+      lines.appendChild(b);
+    });
+    pick(0);
+    pop.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function closeDong() { pop.hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('.sp-dong').forEach(function (b) {
+    b.addEventListener('click', function () { openDong(b.dataset.dong); });
+  });
+  pop.addEventListener('click', function (e) {
+    if (e.target === pop || e.target.closest('[data-dong-close]')) closeDong();
+  });
+  plan.addEventListener('click', function () { window.open(plan.src, '_blank', 'noopener'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) closeDong(); });
+
+  // 확인용: ?dong=101 → 그 동 팝업, ?blk=1 → 1단지 확대
+  var m = location.search.match(/[?&]dong=(\d+)/); if (m) openDong(m[1]);
+  var mb = location.search.match(/[?&]blk=(\d)/); if (mb) { var bb = document.querySelector('[data-blk="' + mb[1] + '"]'); if (bb) setTimeout(function () { bb.click(); }, 300); }
 })();
