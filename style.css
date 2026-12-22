@@ -169,3 +169,8 @@ a{color:inherit;text-decoration:none}
     padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
   .sticky-bar .btn{flex:1;height:50px}
 }
+
+/* 시안 캡처용 (?capture) */
+.capture .sticky-bar,.capture .popup{display:none!important}
+.capture .footer{padding-bottom:48px}
+.capture .nav{position:static}

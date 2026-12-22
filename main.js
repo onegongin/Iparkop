@@ -1,5 +1,10 @@
+// 시안 캡처용: 주소 끝에 ?capture 를 붙이면 팝업 · 하단 고정 바를 숨김
+var CAPTURE = /[?&]capture/.test(location.search);
+if (CAPTURE) document.documentElement.classList.add('capture');
+
 // 첫 방문 팝업 ('오늘 하루 보지 않기'는 이 기기에서 24시간 숨김)
 (function () {
+  if (CAPTURE) return;
   var pop = document.getElementById('popup');
   var KEY = 'ipark_popup_hide_until';
   var until = 0;
