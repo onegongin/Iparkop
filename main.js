@@ -87,6 +87,14 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     if (it.sub) { var s = document.createElement('span'); s.textContent = it.sub; cap.appendChild(s); }
     count.textContent = (idx + 1) + ' / ' + list.length;
   }
+  function openItems(items, i) {
+    list = items;
+    lb.classList.toggle('single', list.length < 2);
+    show(i);
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  window.openLightbox = openItems;
   function open(group, i) {
     list = group.map(itemsOf);
     lb.classList.toggle('single', list.length < 2);
@@ -96,7 +104,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   }
   function close() { lb.hidden = true; img.src = ''; document.body.style.overflow = ''; }
 
-  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img, .loc-list img'), document.querySelectorAll('.sp-garden img')].forEach(function (nl) {
+  [document.querySelectorAll('.g-card img'), document.querySelectorAll('.loc-map img'), document.querySelectorAll('.sp-garden img')].forEach(function (nl) {
     var group = [].slice.call(nl);
     group.forEach(function (el, i) { el.addEventListener('click', function () { open(group, i); }); });
   });
@@ -122,7 +130,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
 
   // 확인용: 주소 끝에 ?zoom=2 → 갤러리 2번째 이미지 크게 보기
   var mz = location.search.match(/[?&]lzoom=(\d+)/);
-  if (mz) { var lz = document.querySelectorAll('.loc-map img, .loc-list img'); if (lz[mz[1] - 1]) lz[mz[1] - 1].click(); }
+  if (mz) { var lz = document.querySelectorAll('.loc-map img, .loc-list img'); if (lz[mz[1] - 1]) setTimeout(function () { lz[mz[1] - 1].click(); }, 50); }
   var m = location.search.match(/[?&]zoom=(\d+)/);
   if (m) { var g = document.querySelectorAll('.g-card img'); if (g[m[1] - 1]) g[m[1] - 1].click(); }
 })();
@@ -306,4 +314,51 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   // 확인용: ?dong=101 → 그 동 팝업, ?blk=1 → 1단지 확대
   var m = location.search.match(/[?&]dong=(\d+)/); if (m) openDong(m[1]);
   var mb = location.search.match(/[?&]blk=(\d)/); if (mb) { var bb = document.querySelector('[data-blk="' + mb[1] + '"]'); if (bb) setTimeout(function () { bb.click(); }, 300); }
+})();
+
+// 입지 카드: 유스퀘어는 야경 사진 크게, 신세계몰 · 교통은 입지환경 팝업
+(function () {
+  var pop = document.getElementById('locPop');
+  if (!pop) return;
+  var DATA = {
+    mall: {
+      img: 'images/loc_mall.jpg', cap: '2030 오픈 예정 신세계몰 조감도', ic: '🛒',
+      h: '한걸음에 누리는 <i>풍부한 중심생활</i>',
+      li: ['집 앞에서 바로 만나는 이마트, 신세계백화점의 풍성한 쇼핑문화',
+           '<b>신세계몰(2030년 오픈 예정)</b>, CGV를 걸어서 누리는 가깝고 편리한 컬처 라이프',
+           '광주시청, 서구청, 화정1동 주민센터 등 행정인프라 이용 가능']
+    },
+    traffic: {
+      img: 'images/loc_traffic.jpg', cap: '광천권역 교통대책', sub: '도시철도 상무광천선 · BRT 개통 예정', ic: '🚇',
+      h: '광주 어디로든 <i>막힘없는 쾌속교통망</i>',
+      li: ['<b>도시철도 상무광천선, BRT 개통 예정</b>',
+           '도보 2분 거리에 위치한 광주유스퀘어의 편리한 교통망 이용',
+           '광주 지하철 1호선 화정역이 도보 약 5분 거리에 위치',
+           '광주 전역을 빠르게 잇는 죽봉 · 무진대로, 서광주IC로의 접근 용이']
+    }
+  };
+  var img = document.getElementById('locPopImg'), cap = document.getElementById('locPopCap');
+  var ic = document.getElementById('locPopIc'), h = document.getElementById('locPopH'), ul = document.getElementById('locPopUl');
+  function openLoc(k) {
+    var d = DATA[k];
+    img.src = d.img; img.alt = d.cap;
+    cap.innerHTML = d.cap + (d.sub ? '<span>' + d.sub + '</span>' : '');
+    ic.textContent = d.ic; h.innerHTML = d.h;
+    ul.innerHTML = d.li.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+    pop.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function close() { pop.hidden = true; document.body.style.overflow = ''; }
+  pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('[data-loc-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
+  img.addEventListener('click', function () { window.openLightbox([{ src: img.src, alt: img.alt, title: img.alt, sub: '' }], 0); });
+
+  document.querySelectorAll('.loc-list [data-loc], .loc-list [data-full]').forEach(function (el) {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', function () {
+      if (el.dataset.full) {
+        window.openLightbox([{ src: el.dataset.full, alt: '유스퀘어 · 신세계 · 이마트 야경 항공뷰', title: '유스퀘어 · 신세계 · 이마트', sub: '단지 바로 앞 쇼핑 · 문화 · 교통 거점' }], 0);
+      } else openLoc(el.dataset.loc);
+    });
+  });
+  var m = location.search.match(/[?&]loc=(\w+)/); if (m && DATA[m[1]]) openLoc(m[1]);
 })();
