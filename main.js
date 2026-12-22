@@ -33,3 +33,33 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     });
   });
 })();
+
+// 아파트 타입 칩 → 기존 사이트 타입 페이지를 팝업으로 (자바스크립트가 안 되면 새 창으로 열림)
+(function () {
+  var pop = document.getElementById('planPop');
+  var frame = document.getElementById('planFrame');
+  var title = document.getElementById('planTitle');
+  var openLink = document.getElementById('planOpen');
+  function close() { pop.hidden = true; frame.src = 'about:blank'; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      title.textContent = a.dataset.plan + ' 타입 평면 안내';
+      openLink.href = a.href;
+      frame.src = a.href;
+      pop.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  pop.addEventListener('click', function (e) {
+    if (e.target === pop || e.target.closest('[data-plan-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) close(); });
+  // 주소 끝에 ?plan=84A 처럼 붙이면 그 타입 팝업이 바로 열림
+  var m = location.search.match(/[?&]plan=([^&]+)/);
+  if (m) {
+    var want = decodeURIComponent(m[1]).toUpperCase();
+    var hit = [].filter.call(document.querySelectorAll('[data-plan]'), function (a) { return a.dataset.plan.split(' ')[0].toUpperCase() === want; })[0];
+    if (hit) hit.click();
+  }
+})();

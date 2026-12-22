@@ -73,7 +73,7 @@
         <p class="apt-title"><span>2027년 1월 첫 입주</span> 아파트 전세 · 월세도 상담합니다</p>
         <p class="apt-sub">광주 센테니얼 아이파크(구 화정아이파크) 아파트 705세대</p>
         <ul class="apt-chips" aria-label="아파트 타입">
-          <li>84A</li><li>84B</li><li>84C</li><li>84D</li><li>148</li><li>218 복층</li>
+          <li><a href="https://hwajeong-ipark.onegongin.workers.dev/plan/84a" target="_blank" rel="noopener" data-plan="84A">84A</a></li><li><a href="https://hwajeong-ipark.onegongin.workers.dev/plan/84b" target="_blank" rel="noopener" data-plan="84B">84B</a></li><li><a href="https://hwajeong-ipark.onegongin.workers.dev/plan/84c" target="_blank" rel="noopener" data-plan="84C">84C</a></li><li><a href="https://hwajeong-ipark.onegongin.workers.dev/plan/84d" target="_blank" rel="noopener" data-plan="84D">84D</a></li><li><a href="https://hwajeong-ipark.onegongin.workers.dev/plan/148" target="_blank" rel="noopener" data-plan="148">148</a></li><li><a href="https://hwajeong-ipark.onegongin.workers.dev/plan/218" target="_blank" rel="noopener" data-plan="218 복층">218 복층</a></li>
         </ul>
       </div>
       <div class="apt-btns">
@@ -234,6 +234,21 @@
 <div class="sticky-bar">
   <a class="btn btn-secondary" href="tel:18441704">📞 1844-1704</a>
   <a class="btn btn-primary" href="https://form.naver.com/response/5waGIulhr3C" target="_blank" rel="noopener" data-reg>관람예약</a>
+</div>
+
+<!-- 아파트 타입 팝업 (기존 사이트 타입 페이지를 띄움) -->
+<div class="plan-pop" id="planPop" hidden>
+  <div class="plan-box" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <div class="plan-head">
+      <b id="planTitle">84A 타입</b>
+      <a id="planOpen" href="#" target="_blank" rel="noopener">새 창으로 보기 ↗</a>
+      <button type="button" class="plan-x" data-plan-close aria-label="닫기">✕</button>
+    </div>
+    <iframe id="planFrame" title="아파트 타입 평면 안내" loading="lazy"></iframe>
+    <div class="plan-foot">
+      <a class="btn btn-ink" href="https://form.naver.com/response/LfB1jQSFTxc" target="_blank" rel="noopener">이 타입 전세 · 월세 문의</a>
+    </div>
+  </div>
 </div>
 
 <!-- 첫 방문 팝업 -->
