@@ -141,7 +141,10 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     b.type = 'button'; b.className = 'sp-hot b' + d.blk; b.dataset.dong = k;
     b.setAttribute('aria-label', k + '동 유니트 배치 보기');
     b.style.cssText = 'left:' + d.box[0] + '%;top:' + d.box[1] + '%;width:' + d.box[2] + '%;height:' + d.box[3] + '%';
-    b.innerHTML = '<em>' + k + '동 · ' + d.hh + '세대<b>눌러서 유니트 배치 보기</b></em>';
+    var OT = { '102': '79㎡', '204': '69㎡' };
+    if (OT[k]) b.classList.add('ot');
+    b.innerHTML = (OT[k] ? '<span class="ot-pin">오피스텔 ' + OT[k] + '</span>' : '') +
+      '<em>' + k + '동 · ' + d.hh + (OT[k] ? '실' : '세대') + '<b>눌러서 유니트 배치 보기</b></em>';
     stage.appendChild(b);
   });
 
@@ -230,6 +233,15 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     if (Object.keys(pts).length < 2) pinch = null;
     drag = null; view.classList.remove('dragging');
   }
+  // 마우스 스크롤로 확대 · 축소 (100%에서 아래로 굴리면 페이지가 그대로 내려감)
+  view.addEventListener('wheel', function (e) {
+    var dir = e.deltaY < 0 ? 1 : -1;
+    if (dir < 0 && z <= MIN) return;
+    e.preventDefault();
+    var r = view.getBoundingClientRect();
+    zoomAt(z * (dir > 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top);
+    if (z <= MIN + 0.001) setBlk(null);
+  }, { passive: false });
   view.addEventListener('pointerup', up);
   view.addEventListener('pointercancel', up);
   view.addEventListener('click', function (e) {
@@ -259,7 +271,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
   function openDong(k) {
     var d = D[k]; if (!d) return;
     cur = d; cur.k = k;
-    title.textContent = k + '동 · ' + d.hh + '세대 · ' + d.fl;
+    title.textContent = ({ '102': '오피스텔 ', '204': '오피스텔 ' }[k] || '') + k + '동 · ' + d.hh + ({ '102': '실', '204': '실' }[k] || '세대') + ' · ' + d.fl;
     uimg.src = 'images/sp/units/' + k + '.jpg'; uimg.alt = k + '동 기준층 유니트 배치';
     ho.src = 'images/sp/dongho/' + k + '.jpg'; ho.alt = k + '동 동 · 호 배치표';
     units.querySelectorAll('.dong-spot').forEach(function (s) { s.remove(); });
