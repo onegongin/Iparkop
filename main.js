@@ -141,7 +141,7 @@ if (CAPTURE) document.documentElement.classList.add('capture');
     b.type = 'button'; b.className = 'sp-hot b' + d.blk; b.dataset.dong = k;
     b.setAttribute('aria-label', k + '동 유니트 배치 보기');
     b.style.cssText = 'left:' + d.box[0] + '%;top:' + d.box[1] + '%;width:' + d.box[2] + '%;height:' + d.box[3] + '%';
-    b.innerHTML = '<em>' + k + '동 · ' + d.hh + '세대</em>';
+    b.innerHTML = '<em>' + k + '동 · ' + d.hh + '세대<b>눌러서 유니트 배치 보기</b></em>';
     stage.appendChild(b);
   });
 
